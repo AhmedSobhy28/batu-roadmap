@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05060A">
+<title>خطة المادة · خريطة المقررات</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23B8F135'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='18' font-weight='bold' text-anchor='middle' fill='%230A1200'%3EB%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#05060A; --ink:#F2F6FF; --muted:#8E9CB5; --dim:#5B6880;
+  --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.07);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --vio:#7C5CFF; --cy:#3EE0F0; --lime:#B8F135; --amber:#FFB020; --rose:#FF6B8B;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:96px;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+
+/* aurora */
+.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;display:block;border-radius:50%;filter:blur(100px);opacity:.42;
+  animation:drift 22s var(--ease) infinite alternate}
+.aurora i:nth-child(1){width:52vw;height:52vw;background:#3B2BFF;top:-18vw;inset-inline-end:-8vw;animation-duration:26s}
+.aurora i:nth-child(2){width:44vw;height:44vw;background:#00C2D1;bottom:-20vw;inset-inline-start:-10vw;animation-duration:31s;opacity:.4}
+.aurora i:nth-child(3){width:30vw;height:30vw;background:#B8F135;top:38%;inset-inline-start:42%;opacity:.1;animation-duration:19s}
+@keyframes drift{
+  from{transform:translate3d(0,0,0) scale(1)}
+  to{transform:translate3d(-4vw,5vh,0) scale(1.18)}
+}
+
+/* top */
+.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(18px);background:rgba(5,6,10,.62);
+  border-bottom:1px solid rgba(255,255,255,.06)}
+.top-in{display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:.2px;flex-shrink:0}
+.logo .mark{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:15px;
+  color:#08060F;background:linear-gradient(140deg,var(--lime),var(--cy));box-shadow:0 6px 22px rgba(62,224,240,.28)}
+.logo small{display:block;font-size:9px;letter-spacing:1.6px;color:var(--dim);font-weight:500}
+.search{position:relative;flex:1;max-width:400px;margin-inline-start:auto}
+.search input{width:100%;height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:var(--ink);padding:0 13px;font-size:13px;outline:none;font-family:inherit;transition:.25s var(--ease)}
+.search input::placeholder{color:#5F6C84}
+.search input:focus{border-color:rgba(124,92,255,.6);background:rgba(124,92,255,.08);box-shadow:0 0 0 4px rgba(124,92,255,.12)}
+.qres{position:absolute;inset-inline:0;top:46px;background:rgba(14,16,24,.96);backdrop-filter:blur(20px);
+  border:1px solid var(--line2);border-radius:14px;max-height:62vh;overflow:auto;padding:6px;z-index:60;
+  box-shadow:0 30px 70px rgba(0,0,0,.6);animation:pop .22s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.qres a{display:block;padding:9px 11px;border-radius:10px;transition:background .15s}
+.qres a:hover{background:rgba(255,255,255,.06)}
+.qres .qt{font-size:13px}
+.qres .qs{font-size:11px;color:var(--muted)}
+.qres .none{padding:14px;color:var(--muted);font-size:13px}
+.term{font-size:11px;letter-spacing:1px;color:var(--dim);flex-shrink:0}
+
+/* hero */
+.hero{padding:34px 0 10px}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:2.2px;font-weight:700;color:var(--cy)}
+.kick::before{content:"";width:22px;height:1px;background:linear-gradient(90deg,transparent,var(--cy))}
+h1.big{font-size:clamp(28px,5.4vw,46px);line-height:1.08;margin:12px 0 10px;font-weight:800;letter-spacing:-1.2px}
+h1.big em{font-style:normal;background:linear-gradient(100deg,var(--lime),var(--cy) 55%,var(--vio));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:13.5px;margin:0;max-width:520px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:26px 0 0}
+.stat b{display:block;font-size:26px;font-weight:800;line-height:1.15;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted)}
+
+
+/* course rows */
+.sec-h{font-size:11px;letter-spacing:2.4px;color:var(--dim);font-weight:700;margin:34px 0 10px}
+.crow{display:flex;align-items:center;gap:16px;padding:16px 14px;border-radius:16px;margin-bottom:4px;
+  border:1px solid transparent;transition:background .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease)}
+.crow:hover{background:rgba(255,255,255,.045);border-color:var(--line)}
+.crow:active{transform:scale(.985)}
+.crow .id{width:220px;flex-shrink:0;min-width:0}
+.crow .id b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .id span{font-size:11px;color:var(--muted)}
+.crow .id .op{color:var(--amber);font-size:10.5px;margin-inline-start:6px}
+.track{position:relative;flex:1;height:34px;display:flex;align-items:center;justify-content:space-between;min-width:0}
+.track::before{content:"";position:absolute;inset-inline:6px;top:50%;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(124,92,255,.55),rgba(62,224,240,.35));opacity:.5;
+  transform-origin:right center;animation:rail .9s var(--ease) both}
+@keyframes rail{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.track i{position:relative;width:11px;height:11px;border-radius:50%;background:#0B0E16;border:2px solid rgba(255,255,255,.18);z-index:1}
+.track i[data-s=done]{background:var(--lime);border-color:var(--lime);box-shadow:0 0 12px rgba(184,241,53,.6)}
+.track i[data-s=now]{border-color:var(--cy);box-shadow:0 0 0 4px rgba(62,224,240,.18),0 0 14px rgba(62,224,240,.5);animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 4px rgba(62,224,240,.16)}50%{box-shadow:0 0 0 8px rgba(62,224,240,.05)}}
+.crow .pct{width:54px;text-align:left;font-size:17px;font-weight:800;color:var(--lime);flex-shrink:0;font-variant-numeric:tabular-nums}
+.crow .go{width:70px;text-align:left;font-size:11.5px;color:var(--dim);flex-shrink:0;transition:color .2s}
+.crow:hover .go{color:var(--ink)}
+
+/* course page */
+.cbar{padding:20px 0 0;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:10px}
+.back{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-size:12px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);transition:.2s var(--ease)}
+.back:hover{background:rgba(255,255,255,.09);border-color:var(--line2)}
+.back:active{transform:scale(.95)}
+.chead{display:flex;align-items:flex-end;gap:20px;padding:14px 0 0}
+.chead h1{font-size:clamp(24px,4.6vw,40px);margin:0 0 8px;letter-spacing:-1px;line-height:1.1}
+.chips{display:flex;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.chips span{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:99px;padding:3px 10px}
+.ring{margin-inline-start:auto;position:relative;width:74px;height:74px;flex-shrink:0}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.ring .lbl{position:absolute;inset:auto 0 -18px 0;text-align:center;font-size:10px;color:var(--dim);white-space:nowrap}
+
+/* path */
+.pz{margin:30px 0 0;position:relative;padding:8px 0 30px}
+.pz-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.pz-h b{font-size:11px;letter-spacing:2.4px;color:var(--dim)}
+.pz-h .now{font-size:11.5px;color:var(--cy)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:10.5px;color:var(--dim);margin-inline-start:auto}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:5px}
+.path{position:relative;display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;padding:6px 0 4px;
+  scrollbar-width:none;scroll-snap-type:x proximity}
+.path::-webkit-scrollbar{display:none}
+.rail{position:absolute;inset-inline:40px;top:48px;height:3px;transform-origin:right center;border-radius:3px;
+  background:linear-gradient(90deg,rgba(124,92,255,.9),rgba(62,224,240,.85));box-shadow:0 0 18px rgba(62,224,240,.35)}
+.rail::after{content:"";position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);
+  animation:sweep 2.6s linear infinite;opacity:.5}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.runner{position:absolute;top:0;left:0;width:13px;height:13px;border-radius:50%;z-index:3;pointer-events:none;
+  background:radial-gradient(circle,#fff 0%,var(--lime) 45%,rgba(184,241,53,.15) 70%);
+  box-shadow:0 0 14px rgba(184,241,53,.9),0 0 34px rgba(184,241,53,.45);opacity:0;animation:runIn .5s .28s var(--ease) forwards}
+@keyframes runIn{to{opacity:1}}
+.st{position:relative;flex:1 0 auto;min-width:84px;display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:6px 2px;scroll-snap-align:center}
+.st:nth-child(even){transform:translateY(12px)}
+.st .bub{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:15px;font-weight:800;
+  background:rgba(255,255,255,.05);border:1.5px solid var(--line2);color:#B9C6DC;
+  transition:transform .35s var(--ease),background .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}
+.st:hover .bub{transform:translateY(-3px) scale(1.05);border-color:rgba(255,255,255,.34)}
+.st:active .bub{transform:scale(.94)}
+.st[data-s=done] .bub{background:rgba(184,241,53,.14);border-color:rgba(184,241,53,.55);color:var(--lime)}
+.st[data-s=now] .bub{border-color:rgba(62,224,240,.65);color:#EAFDFF;box-shadow:0 0 0 5px rgba(62,224,240,.1),0 0 30px rgba(62,224,240,.22)}
+.st[data-s=past] .bub{opacity:.5}
+.st .tt{font-size:10.5px;color:var(--muted);max-width:96px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st .cn{font-size:9.5px;color:var(--dim)}
+.st.sel .bub{background:linear-gradient(150deg,var(--lime),var(--cy));border-color:transparent;color:#07100A;
+  box-shadow:0 10px 34px rgba(184,241,53,.3),0 0 0 6px rgba(184,241,53,.1)}
+.st.sel .tt{color:var(--ink)}
+.st .tick{position:absolute;top:2px;inset-inline-start:8px;font-size:10px;color:var(--lime)}
+
+/* week panel */
+.wk{position:relative;overflow:hidden;border-radius:18px;border:none;border-top:1px solid var(--line2);
+  background:transparent;padding:18px 2px 6px;margin-top:6px}
+.wk-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.wk-h b{font-size:15px}
+.wk-h span{font-size:11.5px;color:var(--muted)}
+.wk-h .cnt{margin-inline-start:auto;font-size:11px;color:var(--dim)}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:11px}
+.f{position:relative;display:flex;flex-direction:column;gap:9px;padding:14px;border-radius:16px;min-height:126px;
+  background:rgba(255,255,255,.045);border:1px solid var(--line);
+  transition:transform .3s var(--ease),border-color .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease)}
+.f:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.f:active{transform:scale(.98)}
+.f .ty{font-size:9px;letter-spacing:1.4px;font-weight:800;color:var(--cy)}
+.f .ty.v{color:var(--rose)}
+.f .ty.a{color:var(--amber)}
+.f .nm{font-size:13px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.f .mt{font-size:10.5px;color:var(--dim);margin-top:auto}
+.f .op{font-size:11px;color:var(--lime);display:inline-flex;align-items:center;gap:4px}
+.f .op span{transition:transform .3s var(--ease)}
+.f:hover .op span{transform:translateX(-3px)}
+.f .chk{position:absolute;top:11px;inset-inline-end:11px;width:23px;height:23px;border-radius:8px;
+  border:1.5px solid rgba(255,255,255,.22);background:rgba(0,0,0,.3);color:transparent;font-size:12px;
+  display:grid;place-items:center;transition:.25s var(--ease)}
+.f .chk:hover{border-color:var(--lime)}
+.f.on{border-color:rgba(184,241,53,.4);background:rgba(184,241,53,.07)}
+.f.on .nm{color:#CBDCB4}
+.f.on .chk{background:var(--lime);border-color:var(--lime);color:#0A1200;transform:scale(1.04)}
+
+
+/* fab + modal */
+.fab{position:fixed;inset-inline-start:20px;bottom:20px;z-index:45;display:flex;align-items:center;gap:9px;
+  padding:12px 17px;border-radius:99px;font-size:13px;font-weight:600;
+  background:rgba(18,20,30,.85);backdrop-filter:blur(14px);border:1px solid rgba(124,92,255,.45);
+  box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 0 rgba(124,92,255,.4);transition:.3s var(--ease);
+  animation:fabGlow 3.4s ease-in-out infinite}
+@keyframes fabGlow{0%,100%{box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 0 rgba(124,92,255,.35)}
+  50%{box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 8px rgba(124,92,255,0)}}
+.fab:hover{transform:translateY(-2px)}
+.fab:active{transform:scale(.96)}
+.fab i{color:var(--vio);font-style:normal}
+.fab em{font-style:normal;font-size:9.5px;letter-spacing:1px;border:1px solid var(--line2);border-radius:99px;padding:1px 7px;color:var(--muted)}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(3,4,8,.72);backdrop-filter:blur(8px);
+  display:grid;place-items:center;padding:22px;animation:fade .25s var(--ease)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.mcard{position:relative;max-width:400px;padding:26px;border-radius:22px;border:1px solid var(--line2);
+  background:linear-gradient(160deg,#151826,#0C0E16);animation:pop .35s var(--ease)}
+.mcard h3{margin:0 0 8px;font-size:18px}
+.mcard p{margin:0;color:var(--muted);font-size:13px}
+.mcard .mx{position:absolute;inset-inline-end:12px;top:10px;font-size:24px;color:var(--dim);line-height:1}
+.foot{margin:34px 0 6px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--dim);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot a{color:var(--cy)}
+
+
+
+/* phone */
+@media (max-width:720px){
+  .wrap{padding:0 14px}
+  .top-in{height:auto;padding:10px 0;flex-wrap:wrap;gap:8px}
+  .logo small,.term{display:none}
+  .search{max-width:none;flex-basis:100%;order:3;margin:0}
+  .hero{padding:22px 0 4px}
+  .stats{gap:18px;margin-top:20px}
+  .stat b{font-size:21px}
+  .crow{flex-wrap:wrap;gap:10px;padding:14px 12px}
+  .crow .id{width:100%}
+  .track{order:3;flex-basis:100%;height:28px}
+  .crow .pct{order:2;width:auto;margin-inline-start:auto;font-size:15px}
+  .crow .go{order:4;width:auto}
+  .chead{flex-wrap:wrap;gap:12px}
+  .ring{width:64px;height:64px;margin-inline-start:auto}
+  .pz{padding-bottom:24px}
+  .path{display:block;overflow:visible;scroll-snap-type:none}
+  .rail{inset:auto;inset-inline-start:22px;top:14px;bottom:16px;width:3px;height:auto;transform-origin:top center;z-index:0}
+  .st{flex-direction:row;align-items:center;gap:12px;width:100%;padding:9px 8px;border-radius:14px;transform:none!important;position:relative;z-index:2}
+  .st .bub{background-color:#0B0F17;position:relative;z-index:3}
+  .st[data-s=done] .bub{background-image:linear-gradient(rgba(184,241,53,.14),rgba(184,241,53,.14))}
+  .st[data-s=past] .bub{opacity:.55}
+  .runner{display:none}
+  .st:nth-child(even){transform:none}
+  .st .bub{width:36px;height:36px;border-radius:12px;font-size:12.5px;flex-shrink:0}
+  .st .tt{max-width:none;white-space:normal;font-size:13px;color:var(--ink);flex:1;text-align:right}
+  .st .cn{font-size:10px;flex-shrink:0}
+  .st .tick{position:static;flex-shrink:0}
+  .st.sel{background:rgba(184,241,53,.08);box-shadow:inset 0 0 0 1px rgba(184,241,53,.22)}
+  .st.sel .bub{box-shadow:0 8px 22px rgba(184,241,53,.28)}
+  .st:hover .bub{transform:none}
+  .wk{background:#0A0E15;border-radius:16px;border:1px solid var(--line);padding:14px}
+  .files{grid-template-columns:1fr}
+  .f{min-height:0}
+  .fab{inset-inline-start:12px;bottom:12px;padding:11px 15px;font-size:12.5px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .aurora i{animation:none}
+}
+
+</style>
+</head>
+<body>
+<div class="aurora"><i></i><i></i><i></i></div>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#/"><span class="mark">B</span><span>خطة المادة<small>BATU · 2026/2027</small></span></a>
+    <div class="search">
+      <input id="q" type="search" placeholder="دوّر على محاضرة أو شيت أو ملف…" autocomplete="off" aria-label="بحث">
+      <div id="qres" class="qres" hidden></div>
+    </div>
+    <div class="term">2026 / 2027</div>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<button class="fab" id="aiBtn" type="button"><i>✦</i> اسأل AI <em>قريبًا</em></button>
+<div class="modal" id="aiModal" hidden>
+  <div class="mcard"><button class="mx" id="aiClose" aria-label="إغلاق">×</button>
+    <h3>المساعد الذكي</h3>
+    <p>الزرار في مكانه، والخدمة لسه مش متوصلة. لما تشتغل هتشرحلك أي محاضرة أو شيت ببساطة، وتجاوب على أسئلتك من الملف نفسه.</p>
+  </div>
+</div>
+<script>
+window.BATU_DATA = {"generated":"2026-12-16","term":"2026/2027","courses":[{"key":"ccna","name":"CCNA R&S II","ar":"شبكات سيسكو","slug":"ccna-rs-ii","color":"#38BDF8","url":"https://batechu.com/lms/courses/ccna-rs-ii/weeks","weeks":[{"slug":"week-1-221","n":1,"title":"Week 1","last":"2026-10-11","items":[{"t":"lec 1","s":"lec 1","d":"11 Oct 2026","u":"https://batechu.com/files/materials/CxA8Ou9NrjuVe8NuM9UDB1mkRKUsTyUuhEV2kj4p.pdf","c":"lecture","id":"ccna:week-1-221:0","size":2509593},{"t":"sheet 1","s":"sheet1","d":"11 Oct 2026","u":"https://batechu.com/files/materials/81qGyJGPiIrmwVahKqN1Opj3FtXFgkb7A1OPEUPz.pdf","c":"sheet","id":"ccna:week-1-221:1","size":125793}]},{"slug":"week-2-241","n":2,"title":"Week 2","last":"2026-10-11","items":[{"t":"lec 2","s":"lec 2","d":"11 Oct 2026","u":"https://batechu.com/files/materials/8MO0loYCNZMBeAX4AeMMJ19rMUGxdrlLg4wUiQi0.pdf","c":"lecture","id":"ccna:week-2-241:0","size":865068},{"t":"sheet 2","s":"sheet 2","d":"11 Oct 2026","u":"https://batechu.com/files/materials/y6Ae3LBVyUrrfKjSq8iQ8RjZKcd2ALwB954Wo6lF.pdf","c":"sheet","id":"ccna:week-2-241:1","size":46960}]},{"slug":"week-3-225","n":3,"title":"Week 3","last":"2026-10-15","items":[{"t":"lec3","s":"lec3","d":"12 Oct 2026","u":"https://batechu.com/files/materials/8hQiAKJSxbUTvq1X3BXTwoJVJP4PjX32HhWh87YL.pdf","c":"lecture","id":"ccna:week-3-225:0","size":950981},{"t":"sheet 3","s":"sheet 3","d":"12 Oct 2026","u":"https://batechu.com/files/materials/EtNXOGcl9hzATES9Xqcjzzqz9x6mbwYgLrbVzpN3.pdf","c":"sheet","id":"ccna:week-3-225:1","size":30899}]},{"slug":"week-4-253","n":4,"title":"Week 4","last":"2026-10-27","items":[{"t":"lec 4","s":"lec 4","d":"20 Oct 2026","u":"https://batechu.com/files/materials/GLNzPzSyYtRncSzibkOQYnclIPnMq7hslYKrW8PX.pdf","c":"lecture","id":"ccna:week-4-253:0","size":1940793},{"t":"lec 5","s":"lec 5","d":"27 Oct 2026","u":"https://batechu.com/files/materials/P1L0e9a8jCM9j24rKOCEE8rEhMtFIpU9OUiDwEcu.pdf","c":"lecture","id":"ccna:week-4-253:1","size":1117207},{"t":"sheet 4","s":"sheet 4","d":"20 Oct 2026","u":"https://batechu.com/files/materials/ExbJpIKrzudZqtBh9BLupGA8HV0q4xPxxkLEOdkm.pdf","c":"sheet","id":"ccna:week-4-253:2","size":45774},{"t":"lab","s":"lab","d":"20 Oct 2026","u":"https://batechu.com/files/materials/s60FyOLwct5cITQDEEh9WsePlp6BjRR6bzIdRKgX.pdf","c":"sheet","id":"ccna:week-4-253:3","size":478447},{"t":"lab2","s":"lab 2","d":"20 Oct 2026","u":"https://batechu.com/files/materials/S6gL8BuWe62wqZCv1IUyIpy5f5aDZDqlurhTeiOR.pdf","c":"sheet","id":"ccna:week-4-253:4","size":230526}]},{"slug":"week-5-248","n":5,"title":"Week 5","last":"2026-10-28","items":[{"t":"lec 5","s":"lec 5","d":"27 Oct 2026","u":"https://batechu.com/files/materials/wKH11F6YEZF6ik4UDmhXLBfAB6QU225DefCv14HZ.pdf","c":"lecture","id":"ccna:week-5-248:0","size":1117207},{"t":"sheet 5","s":"sheet 5","d":"27 Oct 2026","u":"https://batechu.com/files/materials/P9gABtncSb99QELk51oUpBSgp3SfYFDGVMnv2tm9.pdf","c":"sheet","id":"ccna:week-5-248:1","size":179764}]},{"slug":"week-6-246","n":6,"title":"Week 6","last":"2026-11-04","items":[{"t":"Lec 6","s":"lec 6","d":"4 Nov 2026","u":"https://batechu.com/files/materials/HYTLbCSrCp9IwvSjTu2DTJuOS65e1NcmdWvCrs4Y.pdf","c":"lecture","id":"ccna:week-6-246:0","size":804330},{"t":"lec","s":"sheet","d":"4 Nov 2026","u":"https://batechu.com/files/materials/lookzaiTrBDNc9VNkuvH2PsNaHAlHdWCxjZ2F0FF.pdf","c":"sheet","id":"ccna:week-6-246:1","size":95222}]},{"slug":"week-7-214","n":7,"title":"Week 7","last":"2026-11-14","items":[{"t":"Lec7","s":"Lec7","d":"14 Nov 2026","u":"https://batechu.com/files/materials/kMhqGmx1WZyMbe2NqHppeEcT7sWzAqWaKGbXIPJv.pdf","c":"lecture","id":"ccna:week-7-214:0","size":865371},{"t":"Sheet","s":"Sheet","d":"14 Nov 2026","u":"https://batechu.com/files/materials/gTiiaaq9RnRlvsc6VgSXNE7AZiS7WkpZNJNMylHk.pdf","c":"sheet","id":"ccna:week-7-214:1","size":111553}]},{"slug":"week-8-207","n":8,"title":"Week 8","last":"2026-11-30","items":[{"t":"lec part 1","s":"","d":"30 Nov 2026","u":"https://batechu.com/files/materials/jguubYy1dcwuQRkT1M50z3DF5sdbO59cZqOX10rK.pdf","c":"lecture","id":"ccna:week-8-207:0","size":2085663},{"t":"lec part 2","s":"","d":"30 Nov 2026","u":"https://batechu.com/files/materials/6eKOBhKTfH9NCPRWZbwXKzyh2qBzJPTqPPFgMzRS.pdf","c":"lecture","id":"ccna:week-8-207:1","size":1988043},{"t":"sheet vlan","s":"","d":"30 Nov 2026","u":"https://batechu.com/files/materials/VoalMeWCV7RwpQ4ZvDMwyqn37VQ9u3GkUSrvT66V.pdf","c":"sheet","id":"ccna:week-8-207:2","size":193528},{"t":"sheet scale vlan","s":"","d":"30 Nov 2026","u":"https://batechu.com/files/materials/EwC2iBTjKVjW7vczqDuIZ5KX586RYObVimf91mzn.pdf","c":"sheet","id":"ccna:week-8-207:3","size":70528}]},{"slug":"week-9-208","n":9,"title":"Week 9","last":"2026-12-10","items":[{"t":"lec","s":"","d":"10 Dec 2026","u":"https://batechu.com/files/materials/yJW6ZB3Ie2o2TUYUUfmfhMq8qGVkySjG2avJVrvz.pdf","c":"lecture","id":"ccna:week-9-208:0","size":1306108},{"t":"sheet","s":"","d":"10 Dec 2026","u":"https://batechu.com/files/materials/OEfaPQqsf9hAdwVS0wZ8A6Qh1ZGFANGyGQn5sWzD.pdf","c":"sheet","id":"ccna:week-9-208:1","size":236469},{"t":"video","s":"","d":"10 Dec 2026","u":"https://youtu.be/C-d1jeDQis8?si=I9hSoatPYAOWdZdk","c":"video","id":"ccna:week-9-208:2","size":0}]},{"slug":"week-10-159","n":10,"title":"Week 10","last":"2026-12-12","items":[{"t":"Lec part1","s":"","d":"12 Dec 2026","u":"https://batechu.com/files/materials/kwyL3ATmxnJDkAKfF1eF36S4dTmhkPt6PEdVkyU8.pdf","c":"lecture","id":"ccna:week-10-159:0","size":851398},{"t":"Lec part2","s":"","d":"12 Dec 2026","u":"https://batechu.com/files/materials/0awMInYVYYEY7dEtiAdWDPP9yHhLppPx8UUZlVaV.pdf","c":"lecture","id":"ccna:week-10-159:1","size":145242},{"t":"Video part1","s":"Video","d":"12 Dec 2026","u":"https://youtu.be/Qr_5r4oVk1g?si=J4wlIzruUTFhSGsy","c":"video","id":"ccna:week-10-159:2","size":0},{"t":"Video part2","s":"Video","d":"12 Dec 2026","u":"https://youtu.be/pjzKGk6DsMI?si=-0dZwg7G4RG2l7Zx","c":"video","id":"ccna:week-10-159:3","size":0}]}],"counts":{"lecture":13,"sheet":12,"video":3,"docs":28,"links":3},"total":28,"last":"12 Dec 2026"},{"key":"ca","name":"Computer Architecture","ar":"معمارية الحاسب","slug":"computer-architecture-1","color":"#A78BFA","url":"https://batechu.com/lms/courses/computer-architecture-1/weeks","weeks":[{"slug":"week-1-241","n":1,"title":"Week 1","last":"2026-10-06","items":[{"t":"Lecture 1","s":"Lecture 1","d":"2 Oct 2026","u":"https://batechu.com/files/materials/rKf0GGZWvuFkxesl1WS4YvAM2BssVtqzYpLcUXCm.pdf","c":"lecture","id":"ca:week-1-241:0","size":976585},{"t":"Tutorial 1","s":"Tutorial 1","d":"6 Oct 2026","u":"https://batechu.com/files/materials/HDPQOZdWNy74iVyUePrTb2TssY18ezzr8As9Odwp.pdf","c":"sheet","id":"ca:week-1-241:1","size":267479}]},{"slug":"week2-42","n":2,"title":"Week2","last":"2026-10-11","items":[{"t":"Lecture 2","s":"","d":"11 Oct 2026","u":"https://batechu.com/files/materials/qHhx3j2FtDTHGufgcp0ARZipCU6ZglfsbuLKcWxv.pdf","c":"lecture","id":"ca:week2-42:0","size":997684},{"t":"Tutorial2","s":"","d":"11 Oct 2026","u":"https://batechu.com/files/materials/lrtA4Q9ObvJ3B34ziccwtsNkqZvNVhS0nThDKShh.pdf","c":"sheet","id":"ca:week2-42:1","size":336716},{"t":"Week2_notes","s":"","d":"11 Oct 2026","u":"https://batechu.com/files/materials/mDppxuahSbQHMyMC0r848TAQnEJmU1manQuqrk2i.pdf","c":"notes","id":"ca:week2-42:3","size":3555632}]},{"slug":"week-3-278","n":3,"title":"Week 3","last":"2026-10-19","items":[{"t":"Lecture 3","s":"","d":"18 Oct 2026","u":"https://batechu.com/files/materials/GYe4qg4XAxUaif1Nhmhjtiwa8eQpU2JrfRsoDp67.pdf","c":"lecture","id":"ca:week-3-278:0","size":1736397},{"t":"Tutorial 3","s":"","d":"18 Oct 2026","u":"https://batechu.com/files/materials/BDZGyq1dQXXT6uIoBtHWhZIc9OegVLi0LOZjzuhi.pdf","c":"sheet","id":"ca:week-3-278:1","size":264908},{"t":"tutorial 1&2","s":"","d":"19 Oct 2026","u":"https://batechu.com/files/materials/Jsz91hV4svBhOAIa1A2FvDuFj3mdT4zXSxQi8u2x.pdf","c":"sheet","id":"ca:week-3-278:2","size":4533076},{"t":"week3_notes","s":"","d":"18 Oct 2026","u":"https://batechu.com/files/materials/SFCAH2o6rvIfOu8wi5zGj6Em00OrzUvyYEYW9MoY.pdf","c":"notes","id":"ca:week-3-278:3","size":3176254}]},{"slug":"week-4-290","n":4,"title":"Week 4","last":"2026-11-03","items":[{"t":"Continue_Lecture3","s":"","d":"27 Oct 2026","u":"https://batechu.com/files/materials/0oG21SwbqahEBdPRrCIH9ZX5cCNsJJ2flvPotvVM.pdf","c":"lecture","id":"ca:week-4-290:0","size":1736397},{"t":"Tutorial4","s":"","d":"27 Oct 2026","u":"https://batechu.com/files/materials/mKMqJlKAwyutEIrdpNf6RbVsXxq9CQ4HpNzNEdO8.pdf","c":"sheet","id":"ca:week-4-290:1","size":366013},{"t":"CA tutorial 3&4","s":"","d":"3 Nov 2026","u":"https://batechu.com/files/materials/fHO65rt3GCPkUB5LdOUhy6ABxnCIONMxX05aHkS4.pdf","c":"sheet","id":"ca:week-4-290:2","size":11713812}]},{"slug":"week-5-274","n":5,"title":"Week 5","last":"2026-11-01","items":[{"t":"lecture5","s":"","d":"1 Nov 2026","u":"https://batechu.com/files/materials/ghXhlXxmN1Ca8TpLPAHbeDVYxyIVr24ySTdxuuI7.pdf","c":"lecture","id":"ca:week-5-274:0","size":2015742},{"t":"Tutorial5","s":"","d":"1 Nov 2026","u":"https://batechu.com/files/materials/dN50oD3APc2Iedha5bIl5ub2ltYalQM74dIPuTaw.pdf","c":"sheet","id":"ca:week-5-274:1","size":263714},{"t":"Lecture4,5Notes","s":"","d":"1 Nov 2026","u":"https://batechu.com/files/materials/D4YunKMLZ7J2ixuJAK2B1W0cZvfxMw0HTyCoA9ht.pdf","c":"notes","id":"ca:week-5-274:3","size":10069121}]},{"slug":"week-6-304","n":6,"title":"Week 6","last":"2026-11-30","items":[{"t":"Lecture 6","s":"","d":"30 Nov 2026","u":"https://batechu.com/files/materials/pGekH1zYAG2jhtshkzspVqgpGrnG30i0P8nxkTox.pdf","c":"lecture","id":"ca:week-6-304:0","size":1197275},{"t":"Tutorial 6","s":"","d":"30 Nov 2026","u":"https://batechu.com/files/materials/lLzdx7iOisK3J69gUxhd3CjTG4adq6yPAYznLdHq.pdf","c":"sheet","id":"ca:week-6-304:1","size":293884}]},{"slug":"week-7-241","n":7,"title":"Week 7","last":"2026-11-30","items":[{"t":"Lecture 7","s":"","d":"30 Nov 2026","u":"https://batechu.com/files/materials/K1XZDSZ8iNk4mL7uXVpo4vVaxJVCUOMa4OnUi9Cm.pdf","c":"lecture","id":"ca:week-7-241:0","size":1032544},{"t":"Tutorial 7","s":"","d":"30 Nov 2026","u":"https://batechu.com/files/materials/X19lFjUFz3gOXvdo1LQi1zIYeEoiudOOggcXDxP7.pdf","c":"sheet","id":"ca:week-7-241:1","size":247823}]},{"slug":"week-8-242","n":8,"title":"Week 8","last":"2026-12-09","items":[{"t":"Lecture 8","s":"","d":"9 Dec 2026","u":"https://batechu.com/files/materials/CzVi3FJ8lvgilu5XZjFibXJdK64tyE27qJgbvICL.pdf","c":"lecture","id":"ca:week-8-242:0","size":2556685},{"t":"Tutorial 8","s":"","d":"9 Dec 2026","u":"https://batechu.com/files/materials/UyLUOySwCsJXiH67engPLD6Fl8hVbsM4L9b50oay.pdf","c":"sheet","id":"ca:week-8-242:1","size":506332}]}],"counts":{"lecture":8,"sheet":10,"notes":3,"docs":21,"links":0},"total":21,"last":"09 Dec 2026"},{"key":"dc","name":"Data Communication","ar":"اتصالات البيانات","slug":"data-communication-1","color":"#34D399","url":"https://batechu.com/lms/courses/data-communication-1/weeks","weeks":[{"slug":"week-1-325","n":1,"title":"Week 1","last":"2026-10-16","items":[{"t":"Lecture 1","s":"","d":"16 Oct 2026","u":"https://batechu.com/files/materials/EMmSESd5TeJlU5O3UGhOx8cfu7dCqNGQbpCen4W8.pdf","c":"lecture","id":"dc:week-1-325:0","size":955876}]},{"slug":"week-2-304","n":2,"title":"Week 2","last":"2026-10-16","items":[{"t":"lecture 2","s":"","d":"16 Oct 2026","u":"https://batechu.com/files/materials/eufMxW0EUpTIXPSikQiVvncK3hz3f85NQgBWtj8q.pdf","c":"lecture","id":"dc:week-2-304:0","size":937532}]},{"slug":"week-3-258","n":3,"title":"Week 3","last":"2026-10-16","items":[{"t":"Lecture 3","s":"","d":"16 Oct 2026","u":"https://batechu.com/files/materials/imrXR6JuuJl9ISo8JUmKkUYjcwRwqYUHNKCvoFCo.pdf","c":"lecture","id":"dc:week-3-258:0","size":574877}]},{"slug":"week-4-242","n":4,"title":"Week 4","last":"2026-10-19","items":[{"t":"Lecture 4","s":"","d":"19 Oct 2026","u":"https://batechu.com/files/materials/wsdOMo5Zs6GfCGAUP8KmcisEvkkcwJ8bk9GZgoPs.pdf","c":"lecture","id":"dc:week-4-242:0","size":794294}]},{"slug":"week-5-241","n":5,"title":"Week 5","last":"2026-10-26","items":[{"t":"Lecture 5","s":"","d":"26 Oct 2026","u":"https://batechu.com/files/materials/ZGVnu9sdfOPeWjinQaChfiK1Qbm6ty6kbG2buBwy.pdf","c":"lecture","id":"dc:week-5-241:0","size":1334524}]},{"slug":"sheets-form-1-4","n":6,"title":"Sheets Form 1 - 4","last":"2026-10-27","items":[{"t":"Tutorial-2-Dr-Maha-Fathi","s":"","d":"27 Oct 2026","u":"https://batechu.com/files/materials/KvbOQdQ9XDpkSXJu1lp4ULiIjyupzsZSJNgK5nA0.pdf","c":"sheet","id":"dc:sheets-form-1-4:0","size":319362},{"t":"Tutorial-1-Dr-Maha-Fathi","s":"","d":"27 Oct 2026","u":"https://batechu.com/files/materials/0vaPyAydZBO1Iro9XandaXV6qty1ebFqv3ovEbMc.pdf","c":"sheet","id":"dc:sheets-form-1-4:1","size":280054},{"t":"Tutorial-3-Dr-Maha-Fathi","s":"","d":"27 Oct 2026","u":"https://batechu.com/files/materials/9F9p1YDUL9Rr2ZVejYqTH2XZ5TiE2aHypWQhyACI.pdf","c":"sheet","id":"dc:sheets-form-1-4:2","size":305062},{"t":"Tutorial-4-Dr-Maha-Fathi","s":"","d":"27 Oct 2026","u":"https://batechu.com/files/materials/RXw6OYatmWZXrJRMtjtMBURE1jVpHuHHx0PPcRh1.pdf","c":"sheet","id":"dc:sheets-form-1-4:3","size":276084}]},{"slug":"revisionlec1-lec5","n":7,"title":"Revision(Lec1-Lec5)","last":"2026-11-10","items":[{"t":"R.Lec1","s":"","d":"10 Nov 2026","u":"https://batechu.com/files/materials/ziPjkBviQLWRltfLD4qb10EewMIP4mSHFd1DF20B.pdf","c":"revision","id":"dc:revisionlec1-lec5:0","size":307097},{"t":"R.Lec2","s":"","d":"10 Nov 2026","u":"https://batechu.com/files/materials/9NM5HyEoy6CwRGR02lYIam07FLFG73JkdxbSABcS.pdf","c":"revision","id":"dc:revisionlec1-lec5:1","size":241333},{"t":"R.Lec3","s":"","d":"10 Nov 2026","u":"https://batechu.com/files/materials/4UYaNWyUsoPuGFfYofXLjBKtZgdjRZKewI4hYOW2.pdf","c":"revision","id":"dc:revisionlec1-lec5:2","size":206126},{"t":"R.Lec4","s":"","d":"10 Nov 2026","u":"https://batechu.com/files/materials/biVFSV3EmvZEBXDyc43MKzEULB7K8XEchOt2wdy8.pdf","c":"revision","id":"dc:revisionlec1-lec5:3","size":261587},{"t":"R.Lec5","s":"","d":"10 Nov 2026","u":"https://batechu.com/files/materials/c1PlziMvHJK8FKALylHSJyO0Ea4SAsFyXARaIoWf.pdf","c":"revision","id":"dc:revisionlec1-lec5:4","size":207016}]},{"slug":"week-7-256","n":8,"title":"Week 7","last":"2026-12-07","items":[{"t":"lecture 6","s":"","d":"7 Dec 2026","u":"https://batechu.com/files/materials/oSPP3I7aYx2qwGzWzYq4abNMqPW9JGNbUzZ6sYpp.pdf","c":"lecture","id":"dc:week-7-256:0","size":1069791}]},{"slug":"week-8-240","n":9,"title":"Week 8","last":"2026-12-14","items":[{"t":"Mini-projects","s":"","d":"7 Dec 2026","u":"https://batechu.com/files/materials/o2DcPTZy8E1Tu1bb0zHt7EWMek20jh1SRMbIpCiu.pdf","c":"project","id":"dc:week-8-240:1","size":69991}]},{"slug":"week-9-229","n":10,"title":"Week 9","last":"2026-12-14","items":[{"t":"Lecture 7","s":"","d":"14 Dec 2026","u":"https://batechu.com/files/materials/S293TrKzyXIthpUSuDQAZUkhve7CvKwj8p3odkDc.pdf","c":"lecture","id":"dc:week-9-229:0","size":3151791}]},{"slug":"week-10-167","n":11,"title":"Week 10","last":"2026-12-14","items":[{"t":"Lecture 8","s":"","d":"14 Dec 2026","u":"https://batechu.com/files/materials/PjByibA34WiioR7xowthXRR8ktbAFaMiroq7VxUZ.pdf","c":"lecture","id":"dc:week-10-167:0","size":770361}]}],"counts":{"lecture":8,"sheet":4,"revision":5,"project":1,"docs":18,"links":0},"total":18,"last":"14 Dec 2026"},{"key":"java","name":"Java Programming II","ar":"برمجة جافا 2","slug":"java-programming-ii-1","color":"#F59E0B","url":"https://batechu.com/lms/courses/java-programming-ii-1/weeks","weeks":[{"slug":"week-1-231","n":1,"title":"Week 1","last":"2026-10-01","items":[{"t":"Lecture 1","s":"1.1 Java (2) - Lecture 1","d":"1 Oct 2026","u":"https://batechu.com/files/materials/D6jKLJ8NtKFHWqKIwxuhenDgf7fOSe13vfQ4rkCS.pdf","c":"lecture","id":"java:week-1-231:0","size":1469034},{"t":"Lecture 1- Sheet","s":"1.2 Java (2) - Lecture 1- Sheet","d":"1 Oct 2026","u":"https://batechu.com/files/materials/Z5PuG5RjXioIm7YIsIoLODR8kSawziqQSPgoKmIk.pdf","c":"sheet","id":"java:week-1-231:1","size":367381}]},{"slug":"week-2-212","n":2,"title":"Week 2","last":"2026-10-04","items":[{"t":"Lecture 2","s":"2.1 Java (2) - Lecture 2","d":"4 Oct 2026","u":"https://batechu.com/files/materials/vz9iIJuILlERCIhDmdRi9WmWzgadERPZTFj3eURk.pdf","c":"lecture","id":"java:week-2-212:0","size":909410},{"t":"Lecture 2- Sheet","s":"2.2 Java (2) - Lecture 2- Sheet","d":"4 Oct 2026","u":"https://batechu.com/files/materials/4bJmhCtTlRVFUntLnRqYdWiApq67qlF4V7QcCHgb.pdf","c":"sheet","id":"java:week-2-212:1","size":331916}]},{"slug":"week-3-198","n":3,"title":"Week 3","last":"2026-10-11","items":[{"t":"Lecture 3","s":"3.1 Java (2) - Lecture 3","d":"11 Oct 2026","u":"https://batechu.com/files/materials/SL9iHSsD02fQhx7kkqN6e5GoDhQjz8ZCNJM5kLBO.pdf","c":"lecture","id":"java:week-3-198:0","size":466708},{"t":"Lecture 3- Sheet","s":"3.2 Java (2) - Lecture 3- Sheet","d":"11 Oct 2026","u":"https://batechu.com/files/materials/QZkSTiO57RIfoUZkpWcuCdooFWOU0FTWUQzgbpZX.pdf","c":"sheet","id":"java:week-3-198:1","size":386298}]},{"slug":"week-4-191","n":4,"title":"Week 4","last":"2026-10-17","items":[{"t":"Lecture 4","s":"4.1 Java (2) - Lecture 4","d":"17 Oct 2026","u":"https://batechu.com/files/materials/uM46fI7hJPWSLYevHRZ5AGKgqbI0JHKXXR3FXELx.pdf","c":"lecture","id":"java:week-4-191:0","size":838938},{"t":"Lecture 4- Sheet","s":"4.2 Java (2) - Lecture 4- Sheet","d":"17 Oct 2026","u":"https://batechu.com/files/materials/K26zmEFfWTFpd92XcYK0XsUdWKUIVM8K2GuRjqic.pdf","c":"sheet","id":"java:week-4-191:1","size":391612}]},{"slug":"week-5-187","n":5,"title":"Week 5","last":"2026-10-25","items":[{"t":"Lecture 5","s":"5.1 Java (2) - Lecture 5","d":"25 Oct 2026","u":"https://batechu.com/files/materials/9pCG766vbQuv5tbsqYFklp0tTMMrKXWfYttVS1CW.pdf","c":"lecture","id":"java:week-5-187:0","size":918863},{"t":"Swing in Java - GUI","s":"Listen to the following playlist to master GUI using Java Swing. You will be asked to deliver a professional GUI for your subject's project.","d":"25 Oct 2026","u":"https://www.youtube.com/playlist?list=PLhiFu-f80eo9sLKqZ-lwvAf1i9zY7RAQs","c":"video","id":"java:week-5-187:2","size":0},{"t":"JavaFX IntelliJ IDEA دورة","s":"Listen to the following playlist to master GUI using Java FX. You will be asked to deliver a professional GUI for your subject's project.","d":"25 Oct 2026","u":"https://www.youtube.com/playlist?list=PLhiFu-f80eo8DQKvzFn81AA30L7dk57iE","c":"video","id":"java:week-5-187:3","size":0}]},{"slug":"week-6-177","n":6,"title":"Week 6","last":"2026-10-31","items":[{"t":"Lecture 6","s":"6.1 Java (2) - Lecture 6","d":"31 Oct 2026","u":"https://batechu.com/files/materials/XPW10wFrbolQwyFPDFEre3ogtRtqKBpCskNn4reC.pdf","c":"lecture","id":"java:week-6-177:0","size":1309483},{"t":"Projects","s":"6.5 Java (2) - Lecture 6- Sheet-Projects","d":"25 Oct 2026","u":"https://batechu.com/files/materials/xbhxJjjtzsY9k6HTbCrPdj1M6GpSzqDv3fe3mK4z.pdf","c":"sheet","id":"java:week-6-177:1","size":385253},{"t":"Lecture 6- Sheet","s":"6.2 Java (2) - Lecture 6- Sheet","d":"31 Oct 2026","u":"https://batechu.com/files/materials/c2WDctxuybJUAAMM0mD8ca0MbMp9luhBPMkAwPWK.pdf","c":"sheet","id":"java:week-6-177:2","size":4507560}]},{"slug":"week-7-192","n":7,"title":"Week 7","last":"2026-11-08","items":[{"t":"Lecture 7","s":"7.1 Java (2) - Lecture 7","d":"8 Nov 2026","u":"https://batechu.com/files/materials/3LmFKcpvK75fZmIdUsQLd2MDT0rhEuHV7NWskfl0.pdf","c":"lecture","id":"java:week-7-192:0","size":952872},{"t":"Lecture 7- Sheet","s":"7.2 Java (2) - Lecture 7- Sheet","d":"8 Nov 2026","u":"https://batechu.com/files/materials/xoRifv3Bl1kdEj0luIRXT0zEdmQNxqbO9DAgK4Xw.pdf","c":"sheet","id":"java:week-7-192:1","size":4394030}]},{"slug":"week-8-151","n":8,"title":"Week 8","last":"2026-12-04","items":[{"t":"Lecture 8","s":"8.1 Java (2) - Lecture 8","d":"4 Dec 2026","u":"https://batechu.com/files/materials/PRoQiilYAXVqRkEYGZnSsT6LvwdtJjDZiVTNN8L3.pdf","c":"lecture","id":"java:week-8-151:0","size":935987},{"t":"Lecture 8 - Sheet","s":"8.2 Java (2) - Lecture 8 - Sheet","d":"4 Dec 2026","u":"https://batechu.com/files/materials/Df6f4ILNaqHM0Jz3Xa4lkW8KqheLlMgsJp0zXrKU.pdf","c":"sheet","id":"java:week-8-151:1","size":4347361}]},{"slug":"week-9-183","n":9,"title":"Week 9","last":"2026-12-04","items":[{"t":"Lecture 9","s":"9.1 Java (2) - Lecture 9","d":"4 Dec 2026","u":"https://batechu.com/files/materials/Baz4QUAIJLx6tY5KcZqQFkUEhfLYHwTPIec0cv77.pdf","c":"lecture","id":"java:week-9-183:0","size":307735},{"t":"Lecture 9 - Sheet","s":"9.2 Java (2) - Lecture 9 - Sheet","d":"4 Dec 2026","u":"https://batechu.com/files/materials/YmLBMQcH1Gohdaa3tQk8KKffb2bpIerFqzlY3WYc.pdf","c":"sheet","id":"java:week-9-183:1","size":4501076}]},{"slug":"week-10-134","n":10,"title":"Week 10","last":"2026-12-13","items":[{"t":"Lecture 10","s":"10.1 Java (2) - Lecture 10","d":"13 Dec 2026","u":"https://batechu.com/files/materials/torx7eV5D8OICFf1BrCC5S1MLZMBTUCPj9GdldqE.pdf","c":"lecture","id":"java:week-10-134:0","size":400107},{"t":"Lecture 10 - Sheet","s":"10.2 Java (2) - Lecture 10 - Sheet","d":"13 Dec 2026","u":"https://batechu.com/files/materials/jQEhKpbLx2WBbcs0tPfJXrxDotaQlmgGBCe2UulQ.pdf","c":"sheet","id":"java:week-10-134:1","size":4447109}]}],"counts":{"lecture":10,"sheet":10,"video":2,"docs":22,"links":2},"total":22,"last":"13 Dec 2026"},{"key":"micro","name":"Microprocessor (Network)","ar":"الميكروبروسيسور","slug":"microprocessor-network","color":"#F472B6","url":"https://batechu.com/lms/courses/microprocessor-network/weeks","weeks":[{"slug":"introduction-to-microprocessors","n":1,"title":"Introduction To Microprocessors","last":"2026-10-20","items":[{"t":"L1","s":"Lecture 1","d":"4 Oct 2026","u":"https://batechu.com/files/materials/1SuBzpILlfwtVGVCMRcyr5J28peHp9jvETrWLK5T.pdf","c":"lecture","id":"micro:introduction-to-microprocessors:0","size":1948652},{"t":"Microprocessor Tutorial 1","s":"Intro to Micro","d":"20 Oct 2026","u":"https://batechu.com/files/materials/yx0ZvpboFUdsrnOXopW0roOKuLlQWiAcrPkPHcnC.pdf","c":"sheet","id":"micro:introduction-to-microprocessors:1","size":21300945}]},{"slug":"80868088-mp-arc-operation-and-prog-model","n":2,"title":"8086/8088 MP ARC, Operation, And Prog Model","last":"2026-10-15","items":[{"t":"L 2_1","s":"Lecture 2 Part 1","d":"4 Oct 2026","u":"https://batechu.com/files/materials/UjMgY1WRTblEpwuhAOL0HWeI8MxedutBwk37Gcs6.pdf","c":"lecture","id":"micro:80868088-mp-arc-operation-and-prog-model:0","size":1187939},{"t":"Tutorial 1","s":"Tutorial 1","d":"9 Oct 2026","u":"https://batechu.com/files/materials/Et0eQk1XnChOmnZDbN2c08DV9dN3SfFjQAvHIFQ7.pdf","c":"sheet","id":"micro:80868088-mp-arc-operation-and-prog-model:1","size":388704},{"t":"Tutorial 1 answers","s":"Tutorial 1 answers","d":"15 Oct 2026","u":"https://batechu.com/files/materials/IRp4gZP96zZLAIVtuhblWgiOt7idPVFsNPY50oGB.pdf","c":"answer","id":"micro:80868088-mp-arc-operation-and-prog-model:2","size":734372}]},{"slug":"8086-memory-seg-addressing-and-data-rep","n":3,"title":"8086 Memory Seg, Addressing, And Data Rep.","last":"2026-10-15","items":[{"t":"L 2_2","s":"Lecture 2 part 2","d":"4 Oct 2026","u":"https://batechu.com/files/materials/RF6xH0n6T0M8jGTIuHqynsBfxTwvEDn94xKtJa06.pdf","c":"lecture","id":"micro:8086-memory-seg-addressing-and-data-rep:0","size":2666564}]},{"slug":"microprocessor-data-addressing-modes-1","n":4,"title":"Microprocessor Data Addressing Modes","last":"2026-11-12","items":[{"t":"Lecure 4 part 1","s":"L4_1","d":"20 Oct 2026","u":"https://batechu.com/files/materials/C9vs1Xk8iGcnVXJkEl8xgx4f1luosZjYwWSVecNz.pdf","c":"lecture","id":"micro:microprocessor-data-addressing-modes-1:0","size":1960435},{"t":"Tutorial 2","s":"T2","d":"29 Oct 2026","u":"https://batechu.com/files/materials/oZSZHTt69OQclyWBwqfHbFNeWFE1ZOOk5ynhXwAq.pdf","c":"sheet","id":"micro:microprocessor-data-addressing-modes-1:1","size":359588},{"t":"Microprocessor Tutorial 2 (1)","s":"","d":"3 Nov 2026","u":"https://batechu.com/files/materials/htT2vsCAIz6Xqhd54mu7tIIyvY2imfOtct6ArRKK.pdf","c":"sheet","id":"micro:microprocessor-data-addressing-modes-1:2","size":23469724},{"t":"Micro_Tutorial 3","s":"","d":"12 Nov 2026","u":"https://batechu.com/files/materials/RAk6CyyZ1yVuynfr7VFwx5gsGM4kA8R25XWouCoX.pdf","c":"sheet","id":"micro:microprocessor-data-addressing-modes-1:3","size":8866774},{"t":"Tutorial 2 answers","s":"T2","d":"29 Oct 2026","u":"https://batechu.com/files/materials/XDKRqv4zHz3rHZC3j7cABoiGtnNIDkczWVfNuq6H.pdf","c":"answer","id":"micro:microprocessor-data-addressing-modes-1:5","size":429224}]},{"slug":"program-memory-addressing-stack-operations-memory-organization","n":5,"title":"Program Memory Addressing, Stack Operations & Memory Organization","last":"2026-11-11","items":[{"t":"Lecture 4 Part 2","s":"L 4_2","d":"29 Oct 2026","u":"https://batechu.com/files/materials/MMPxMW7R0E6qSdVdNETPNbwkrlNSZhDwnVzTNYVa.pdf","c":"lecture","id":"micro:program-memory-addressing-stack-operations-memory-organization:0","size":2119660},{"t":"Tutorial 3","s":"T3","d":"29 Oct 2026","u":"https://batechu.com/files/materials/iVN5nghg1wsBItd1HP8iX9rDieyv0ErrCE1EJ7xm.pdf","c":"sheet","id":"micro:program-memory-addressing-stack-operations-memory-organization:1","size":435003},{"t":"Tutorial 3 part2","s":"T 3-2","d":"11 Nov 2026","u":"https://batechu.com/files/materials/lbKlEwFBEEo3TdCeqfkOrkrHElYEbZCpr1BzvzRu.pdf","c":"sheet","id":"micro:program-memory-addressing-stack-operations-memory-organization:2","size":416004},{"t":"Tutorial 3 part2 answers","s":"T 3-2 ans","d":"11 Nov 2026","u":"https://batechu.com/files/materials/z0wiRuk2MgaOKvSMx0fDPkx17St8lCYzvi0213DM.pdf","c":"answer","id":"micro:program-memory-addressing-stack-operations-memory-organization:3","size":441466}]},{"slug":"digital-io-programming-in-arduino","n":6,"title":"Digital I/O Programming In Arduino","last":"2026-11-11","items":[{"t":"Lecture 6","s":"L6","d":"11 Nov 2026","u":"https://batechu.com/files/materials/LO6ylJYYE5kibAgoH76HttWom9Ea81jnWPdta7Bs.pdf","c":"lecture","id":"micro:digital-io-programming-in-arduino:0","size":3274919}]},{"slug":"digital-io-programming-in-arduino-and-embedded-c-atmega32-1","n":7,"title":"Digital I/O Programming In Arduino And Embedded C (ATmega32)","last":"2026-12-06","items":[{"t":"Lecture 6","s":"L6","d":"6 Dec 2026","u":"https://batechu.com/files/materials/Vp9KaSYk5RhUg0Pss2TS2dkOy8WzsG2FJyvxTedO.pdf","c":"lecture","id":"micro:digital-io-programming-in-arduino-and-embedded-c-atmega32-1:0","size":3274919},{"t":"Sheet 6","s":"Sheet 6","d":"6 Dec 2026","u":"https://batechu.com/files/materials/dnhuwIaZSWQGJZYdch9Ig2seXqgvYuY7bjNEdyxJ.pdf","c":"sheet","id":"micro:digital-io-programming-in-arduino-and-embedded-c-atmega32-1:1","size":314360}]}],"counts":{"lecture":7,"sheet":8,"answer":3,"docs":18,"links":0},"total":18,"last":"06 Dec 2026"},{"key":"netadm","name":"Network Administration","ar":"إدارة الشبكات","slug":"network-administration","color":"#22D3EE","url":"https://batechu.com/lms/courses/network-administration/weeks","weeks":[{"slug":"week-1-214","n":1,"title":"Week 1","last":"2026-11-12","items":[{"t":"sheet1","s":"","d":"18 Oct 2026","u":"https://batechu.com/files/materials/ahgARJmLzXAOWeYUKZMmMTiajcv4TK5tmSXK0A2K.pdf","c":"sheet","id":"netadm:week-1-214:0","size":609564},{"t":"bank quastion 1","s":"","d":"12 Nov 2026","u":"https://batechu.com/files/materials/GB07gWyrDquVLyzbPsl9zjeesr68yoaTv4H8ZgcE.pdf","c":"bank","id":"netadm:week-1-214:1","size":87239},{"t":"Introduction to Communications and Networking","s":"","d":"18 Oct 2026","u":"https://batechu.com/files/materials/i9JP2fLMWjBbux96vmqK5k66gmqnjuFoejI60NU1.pdf","c":"file","id":"netadm:week-1-214:2","size":990126}]},{"slug":"week-2-329","n":2,"title":"Week 2","last":"2026-11-12","items":[{"t":"bank question 2","s":"","d":"12 Nov 2026","u":"https://batechu.com/files/materials/7dDP3cyeB1O3Q8BuFF5S86t3qG3yuGFZGwkld7T9.pdf","c":"bank","id":"netadm:week-2-329:1","size":116717},{"t":"Application Layer","s":"","d":"18 Oct 2026","u":"https://batechu.com/files/materials/C7k1sFdy3ezm980lHUxuireZIu45vnN9wCExNixj.pdf","c":"file","id":"netadm:week-2-329:2","size":1411545}]},{"slug":"week-3-335","n":3,"title":"Week 3","last":"2026-11-12","items":[{"t":"Addressing Tutorial","s":"","d":"28 Oct 2026","u":"https://batechu.com/files/materials/cIH0gWyn5CYmJTGETOU7lMqRRy3aE2i6kc1ZQCoh.pdf","c":"sheet","id":"netadm:week-3-335:0","size":959145},{"t":"bank question 3","s":"","d":"12 Nov 2026","u":"https://batechu.com/files/materials/PaHlArbBh1Clm5USgRubeBhoebxfFIsdYbBpHD4g.pdf","c":"bank","id":"netadm:week-3-335:1","size":99265},{"t":"Network Layer","s":"DHCP-DNS-Routing","d":"28 Oct 2026","u":"https://batechu.com/files/materials/q4JE2u0QCJvIYBcXtelfLhHX1A9C6lFVQaDVly1l.pdf","c":"file","id":"netadm:week-3-335:2","size":2594667},{"t":"DHCP Server in Windows Server","s":"","d":"12 Nov 2026","u":"https://batechu.com/files/materials/x4bKBW2lErbVwYrCcfM5EVr2jHexNMjBiREnLJea.pdf","c":"file","id":"netadm:week-3-335:3","size":2859426}]},{"slug":"week-4-338","n":4,"title":"Week 4","last":"2026-12-08","items":[{"t":"DNS- Lec-Link","s":"","d":"8 Dec 2026","u":"https://drive.google.com/file/d/18filOTA-jQYFqkZ0IJH_rer8kScZMIli/view?usp=sharing","c":"link","id":"netadm:week-4-338:1","size":0}]},{"slug":"week-5-337","n":5,"title":"Week 5","last":"2026-12-13","items":[{"t":"tut","s":"","d":"13 Dec 2026","u":"https://batechu.com/files/materials/aZgU4eZp1rq0NyJdOexgL1EjUXdM2Br1oDW8blZ0.pdf","c":"sheet","id":"netadm:week-5-337:0","size":669458},{"t":"DNS-Part 2","s":"","d":"13 Dec 2026","u":"https://drive.google.com/file/d/18filOTA-jQYFqkZ0IJH_rer8kScZMIli/view?usp=sharing","c":"link","id":"netadm:week-5-337:1","size":0},{"t":"DNS - Part 2","s":"","d":"13 Dec 2026","u":"https://batechu.com/files/materials/IKTKdFSLobJ4IB6kMlgcF0WAK1dzWWukipWkuG1z.pdf","c":"file","id":"netadm:week-5-337:2","size":1050571},{"t":"DNS- Exersice","s":"","d":"13 Dec 2026","u":"https://batechu.com/files/materials/goNxErAysXJ11bvxhULRoyEFldanyP7kScsPHL1N.pdf","c":"file","id":"netadm:week-5-337:3","size":627280}]}],"counts":{"sheet":3,"bank":3,"file":6,"link":2,"docs":14,"links":2},"total":14,"last":"13 Dec 2026"},{"key":"hr","name":"حقوق الانسان و قانون العمل المصري","ar":"حقوق الإنسان وقانون العمل","slug":"hkok-alansan-o-kanon-alaaml-almsry-1","color":"#94A3B8","url":"https://batechu.com/lms/courses/hkok-alansan-o-kanon-alaaml-almsry-1/weeks","weeks":[],"counts":{"docs":0,"links":0},"total":0,"last":""}],"owner":"أحمد صبحي"};
+
+</script>
+<script>
+(function () {
+  var D = window.BATU_DATA, app = document.getElementById('app');
+  var MON = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var M3 = {jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+  var TY = {lecture:['LEC','lecture'],sheet:['SHEET','sheet'],project:['PROJ','asn'],
+            revision:['REV','sheet'],answer:['ANS','sheet'],notes:['NOTE','sheet'],bank:['BANK','sheet'],
+            video:['VIDEO','vid'],link:['LINK','vid'],file:['FILE','sheet']};
+  var KEY = 'batu.progress.v1';
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
+  var sel = {}, narrow = false;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- tiny animation toolkit ---------- */
+  function anim(el, frames, opts){
+    if(!el || reduce) return {finished:Promise.resolve(), cancel:function(){}};
+    return el.animate(frames, {duration:420, easing:'cubic-bezier(.22,1,.36,1)', fill:'both', ...(opts||{})});
+  }
+  function stagger(nodes, opt){
+    opt = opt || {};
+    Array.prototype.forEach.call(nodes, function(n, i){
+      anim(n, [{opacity:0, transform:'translateY(' + (opt.y||16) + 'px) scale(' + (opt.scale||1) + ')'},
+               {opacity:1, transform:'none'}],
+           {duration:opt.dur||480, delay:(opt.delay||55)*i});
+    });
+  }
+  function countTo(el, to, opt){
+    if(!el) return;
+    opt = opt || {};
+    var from = 0, dur = opt.dur || 750, t0 = 0;
+    if(reduce){ el.textContent = to + (opt.suffix||''); return; }
+    function step(t){
+      if(!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (to - from) * e) + (opt.suffix||'');
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+    setTimeout(function(){ el.textContent = to + (opt.suffix||''); }, Math.max(1400, dur + 300));
+  }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e){} }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function parseD(s){
+    if(!s) return null;
+    var m = /^(\d{1,2}) ([A-Za-z]{3,9}) (\d{4})$/.exec(s.trim());
+    if(m){ var mo = M3[m[2].slice(0,3).toLowerCase()]; if(mo==null) return null; return new Date(+m[3], mo, +m[1]); }
+    var i = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s.trim());
+    if(i) return new Date(+i[1], +i[2]-1, +i[3]);
+    var d = new Date(s); return isNaN(d) ? null : d;
+  }
+  function fmt(s){ var d = parseD(s); return d ? d.getDate() + ' ' + MON[d.getMonth()] : '—'; }
+  function size(b){ if(!b) return ''; return b >= 1048576 ? (b/1048576).toFixed(1)+' MB' : Math.max(1, Math.round(b/1024))+' KB'; }
+  function byKey(k){ for(var i=0;i<D.courses.length;i++) if(D.courses[i].key===k) return D.courses[i]; return null; }
+  function weekDone(w){ return w.items.length>0 && w.items.every(function(it){ return !!done[it.id]; }); }
+  function cDone(c){ var n=0; c.weeks.forEach(function(w){ w.items.forEach(function(it){ if(done[it.id]) n++; }); }); return n; }
+  function pct(c){ return c.total ? Math.round(cDone(c)/c.total*100) : 0; }
+  function nowIndex(c){ var idx = 0; c.weeks.forEach(function(w,i){ if(w.items.length && w.last) idx = i; }); return idx; }
+  function stateOf(c, i, ni){ var w = c.weeks[i]; if(weekDone(w)) return 'done'; if(i === ni) return 'now';
+    return i < ni ? 'past' : 'next'; }
+
+  /* ---------- route with a real transition ---------- */
+  function paint(fn){
+    if(reduce || !app.firstElementChild){ fn(); window.scrollTo(0,0); return; }
+    var out = anim(app, [{opacity:1, transform:'none'}, {opacity:0, transform:'translateY(-12px) scale(.992)'}],
+                   {duration:150, easing:'cubic-bezier(.4,0,1,1)'});
+    out.finished.then(function(){
+      fn(); window.scrollTo(0,0);
+      anim(app, [{opacity:0, transform:'translateY(16px) scale(.995)'}, {opacity:1, transform:'none'}], {duration:380});
+    });
+  }
+
+  /* ---------- search ---------- */
+  var q = document.getElementById('q'), qres = document.getElementById('qres');
+  function search(term){
+    var t = term.trim().toLowerCase();
+    if(t.length < 2) return [];
+    var out = [];
+    D.courses.forEach(function(c){ c.weeks.forEach(function(w){ w.items.forEach(function(it){
+      if((it.t + ' ' + it.s + ' ' + w.title).toLowerCase().indexOf(t) > -1) out.push({c:c,w:w,it:it});
+    });});});
+    return out.slice(0, 40);
+  }
+  q.addEventListener('input', function(){
+    var v = q.value.trim();
+    if(v.length < 2){ qres.hidden = true; qres.innerHTML = ''; return; }
+    var r = search(v);
+    qres.hidden = false;
+    qres.innerHTML = r.length ? r.map(function(x){
+      return '<a href="' + esc(x.it.u) + '" target="_blank" rel="noopener">' +
+        '<div class="qt">' + esc(x.it.t) + '</div><div class="qs">' + esc(x.c.name) + ' · ' + esc(x.w.title) + '</div></a>';
+    }).join('') : '<div class="none">مفيش نتايج</div>';
+  });
+  document.addEventListener('click', function(e){ if(!qres.contains(e.target) && e.target !== q) qres.hidden = true; });
+
+  /* ---------- home ---------- */
+  function renderHome(){
+    var files = 0, weeks = 0;
+    D.courses.forEach(function(c){ files += c.total; weeks += c.weeks.length; });
+
+    var h = '<section class="hero"><div class="kick">الفصل الدراسي ' + esc(D.term) + '</div>' +
+      '<h1 class="big">كل مادة على <em>مسار</em> واحد</h1>' +
+      '<p class="sub">المسار بيتحرك معاك: كل أسبوع محطة، وكل محطة فيها محاضراتها وشيتاتها وملفاتها.</p>' +
+      '<div class="stats">' +
+        '<div class="stat"><b data-n="' + D.courses.length + '">0</b><span>مادة</span></div>' +
+        '<div class="stat"><b data-n="' + weeks + '">0</b><span>أسبوع</span></div>' +
+        '<div class="stat"><b data-n="' + files + '">0</b><span>ملف على المنصة</span></div>' +
+      '</div></section>';
+
+    h += '<h2 class="sec-h">مقرراتك</h2>';
+    D.courses.forEach(function(c){
+      var ni = nowIndex(c);
+      var dots = c.weeks.map(function(w,i){
+        return '<i data-s="' + stateOf(c,i,ni) + '"></i>';
+      }).join('') || '<i data-s="next"></i>';
+      h += '<a class="crow" href="#/c/' + c.key + '">' +
+        '<div class="id"><b>' + esc(c.name) + '</b><span>' + c.weeks.length + ' أسبوع · ' + (c.counts.docs||0) + ' ملف</span></div>' +
+        '<div class="track">' + dots + '</div>' +
+        '<div class="pct">' + pct(c) + '%</div><div class="go">افتح ←</div></a>';
+    });
+    h += '<div class="foot"><span>نسخة 16 ديسمبر 2026 من منصة الجامعة.</span><span>التقدم بيتحفظ على المتصفح ده.</span></div>';
+    app.innerHTML = h;
+
+    Array.prototype.forEach.call(document.querySelectorAll('.stat b'), function(b){ countTo(b, +b.getAttribute('data-n')); });
+    stagger(document.querySelectorAll('.need'), {y:14, delay:60});
+    stagger(document.querySelectorAll('.crow'), {y:20, delay:45});
+  }
+
+  /* ---------- course ---------- */
+  function cardHTML(it){
+    var on = !!done[it.id], t = TY[it.c] || ['FILE','sheet'];
+    var mt = [];
+    if(it.size) mt.push(size(it.size));
+    if(it.d) mt.push(fmt(it.d));
+    return '<div class="f' + (on ? ' on' : '') + '" data-id="' + esc(it.id) + '">' +
+      '<button class="chk" type="button" aria-pressed="' + on + '" aria-label="علّم إنك خلصته">✓</button>' +
+      '<span class="ty ' + (t[1]==='vid'?'v':(t[1]==='asn'?'a':'')) + '">' + t[0] + '</span>' +
+      '<a class="nm" href="' + esc(it.u) + '" target="_blank" rel="noopener">' + esc(it.t) + '</a>' +
+      '<span class="mt">' + esc(mt.join(' · ')) + '</span>' +
+      '<a class="op" href="' + esc(it.u) + '" target="_blank" rel="noopener">افتح <span>↗</span></a></div>';
+  }
+
+  function renderCourse(key){
+    var c = byKey(key);
+    if(!c){ location.hash = '#/'; return; }
+    narrow = window.matchMedia('(max-width:720px)').matches;
+    var ni = nowIndex(c);
+    if(sel[key] == null) sel[key] = ni;
+    if(sel[key] >= c.weeks.length) sel[key] = Math.max(0, c.weeks.length - 1);
+    var si = sel[key], w = c.weeks[si];
+    var p = pct(c), R = 30, CIRC = 2 * Math.PI * R;
+
+    var h = '<div class="cbar"><button class="back" id="back">→ كل المقررات</button><span>' + esc(c.name) + '</span></div>' +
+      '<section class="chead"><div><h1>' + esc(c.name) + '</h1>' +
+      '<div class="chips"><span>' + c.weeks.length + ' أسبوع</span><span>' + (c.counts.docs||0) + ' ملف</span></div></div>' +
+      '<div class="ring"><svg width="74" height="74" viewBox="0 0 74 74">' +
+        '<circle cx="37" cy="37" r="' + R + '" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="5"/>' +
+        '<circle id="ringArc" cx="37" cy="37" r="' + R + '" fill="none" stroke="url(#g1)" stroke-width="5" stroke-linecap="round" ' +
+          'stroke-dasharray="' + CIRC + '" stroke-dashoffset="' + CIRC + '"/>' +
+        '<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8F135"/><stop offset="1" stop-color="#3EE0F0"/></linearGradient></defs>' +
+      '</svg><div class="val" id="ringVal">0%</div><div class="lbl">خلصت ' + cDone(c) + ' من ' + c.total + '</div></div></section>';
+
+    h += '<section class="pz"><div class="pz-h"><b>المسار</b>' +
+      (c.weeks.length ? '<span class="now">أنت هنا · ' + esc(c.weeks[ni].title) + '</span>' : '') +
+      '<div class="legend"><span><i style="background:#B8F135"></i>خلصته</span>' +
+      '<span><i style="background:#3EE0F0"></i>أنت هنا</span>' +
+      '<span><i style="background:rgba(255,255,255,.2)"></i>لسه جاي</span></div></div>';
+
+    if(!c.weeks.length){
+      h += '<div style="color:#8E9CB5;font-size:13px;padding:10px 2px">المادة لسه فاضية على المنصة.</div>';
+    } else {
+      h += '<div class="path" id="path"><div class="rail" id="rail"></div><span class="runner" id="runner" aria-hidden="true"></span>';
+      c.weeks.forEach(function(ww, i){
+        var st = stateOf(c, i, ni);
+        h += '<button class="st' + (i === si ? ' sel' : '') + '" data-i="' + i + '" data-s="' + st + '" type="button">' +
+          '<span class="bub">' + (ww.n < 10 ? '0' + ww.n : ww.n) + '</span>' +
+          '<span class="tt">' + esc(ww.title) + '</span><span class="cn">' + ww.items.length + ' عنصر</span>' +
+          (st === 'done' ? '<span class="tick">✓</span>' : '') + '</button>';
+      });
+      h += '</div>';
+    }
+    h += '</section>';
+    h += '<section class="wk" id="wkpanel">' + (w ? panelHTML(w) : '') + '</section>';
+
+    h += '<div class="foot"><a href="' + esc(c.url) + '" target="_blank" rel="noopener">افتح المادة على موقع الجامعة ↗</a>' +
+      '<span>' + (c.last ? 'آخر ملف ' + fmt(c.last) : '') + '</span></div>';
+
+    app.innerHTML = h;
+
+    if(narrow && w){ var st = document.querySelector('.st.sel'); if(st) st.insertAdjacentElement('afterend', document.getElementById('wkpanel')); }
+
+    /* --- entrance choreography --- */
+    var rail = document.getElementById('rail');
+    if(rail) anim(rail, [{transform: (narrow ? 'scaleY(0)' : 'scaleX(0)')}, {transform:'none'}], {duration:760, delay:120});
+    Array.prototype.forEach.call(document.querySelectorAll('.st'), function(n,i){ anim(n,[{opacity:0, transform:(narrow?'none':'translateY(10px)')+' scale(.82)'},{opacity:1, transform:'none'}], {duration:460, delay:52*i}); });
+    sizeRail();
+    var runner = document.getElementById('runner');
+    if(runner){
+      placeRunner(runner, si, false);
+    }
+    var arc = document.getElementById('ringArc'), val = document.getElementById('ringVal');
+    if(arc) anim(arc, [{strokeDashoffset: CIRC}, {strokeDashoffset: CIRC * (1 - p/100)}], {duration:1100, delay:200, easing:'cubic-bezier(.16,1,.3,1)'});
+    countTo(val, p, {dur:1100, suffix:'%'});
+    stagger(document.querySelectorAll('#wkpanel .f'), {y:22, delay:70, dur:520});
+
+    wire(c, key, ni);
+  }
+
+  function panelHTML(w){
+    return '<div class="wk-h"><b>' + esc(w.title) + '</b><span>' + fmt(w.last) + '</span>' +
+      '<span class="cnt">' + w.items.length + ' عناصر</span></div>' +
+      '<div class="files">' + w.items.map(cardHTML).join('') + '</div>';
+  }
+
+  function wire(c, key, ni){
+    document.getElementById('back').onclick = function(){ location.hash = '#/'; };
+    var path = document.getElementById('path');
+    if(path) path.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.st') : null;
+      if(!b) return;
+      var i = +b.getAttribute('data-i');
+      if(i === sel[key]) return;
+      sel[key] = i;
+      swapWeek(c, key, ni, i);
+    });
+    document.getElementById('wkpanel').addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('.chk') : null;
+      if(!btn) return;
+      e.preventDefault();
+      var card = btn.closest('.f'), id = card.getAttribute('data-id');
+      if(done[id]){ delete done[id]; card.classList.remove('on'); btn.setAttribute('aria-pressed','false'); }
+      else { done[id] = 1; card.classList.add('on'); btn.setAttribute('aria-pressed','true'); }
+      save();
+      anim(card, [{transform:'scale(1)'},{transform:'scale(1.03)'},{transform:'scale(1)'}], {duration:320});
+      var i = sel[key], st = document.querySelectorAll('.st')[i];
+      if(st){
+        var s = stateOf(c, i, ni);
+        st.setAttribute('data-s', s);
+        var tick = st.querySelector('.tick');
+        if(s === 'done' && !tick){ var t = document.createElement('span'); t.className = 'tick'; t.textContent = '✓'; st.appendChild(t); }
+        if(s !== 'done' && tick) tick.remove();
+      }
+      var p = pct(c), arc = document.getElementById('ringArc'), val = document.getElementById('ringVal');
+      var CIRC = 2 * Math.PI * 30;
+      if(arc) anim(arc, [{strokeDashoffset: CIRC * (1 - (pct(c) - (done[id] ? 100 / c.total : -100 / c.total)) / 100)},
+                         {strokeDashoffset: CIRC * (1 - p/100)}], {duration:420});
+      countTo(val, p, {dur:420, suffix:'%'});
+    });
+  }
+
+  /* on mobile the week panel sits inside .path, so keep the rail as tall as the stations only */
+  function sizeRail(){
+    var rail = document.getElementById('rail'), path = document.getElementById('path');
+    if(!rail || !path) return;
+    if(!window.matchMedia('(max-width:720px)').matches){ rail.style.top = ''; rail.style.height = ''; return; }
+    var sts = path.querySelectorAll('.st');
+    if(!sts.length){ rail.style.top = ''; rail.style.height = ''; return; }
+    var pr = path.getBoundingClientRect();
+    var first = sts[0].getBoundingClientRect(), last = sts[sts.length - 1].getBoundingClientRect();
+    rail.style.top = (first.top - pr.top + 10) + 'px';
+    rail.style.height = Math.max(0, last.bottom - first.top - 20) + 'px';
+  }
+
+  /* the lit dot that travels along the rail to the chosen station */
+  function placeRunner(runner, i, animate){
+    var path = document.getElementById('path'), rail = document.getElementById('rail');
+    var st = document.querySelectorAll('.st')[i];
+    if(!path || !rail || !st) return;
+    var pr = path.getBoundingClientRect(), rr = rail.getBoundingClientRect();
+    var bub = st.querySelector('.bub') || st, br = bub.getBoundingClientRect();
+    var isNarrow = window.matchMedia('(max-width:720px)').matches;
+    var x = (isNarrow ? rr.left + rr.width/2 : br.left + br.width/2) - pr.left + path.scrollLeft;
+    var y = (isNarrow ? br.top + br.height/2 : rr.top + rr.height/2) - pr.top + path.scrollTop;
+    var to = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px) translate(-50%,-50%)';
+    var from = runner.style.transform || to;
+    runner.style.transform = to;
+    if(animate && from !== to){
+      anim(runner, [{transform:from}, {transform:to}], {duration:560, easing:'cubic-bezier(.22,1,.36,1)'});
+      anim(runner, [{boxShadow:'0 0 0 0 rgba(184,241,53,.55)'},{boxShadow:'0 0 0 14px rgba(184,241,53,0)'}], {duration:700});
+    }
+  }
+
+  /* swap the week with a measured height animation + staggered cards */
+  function swapWeek(c, key, ni, i){
+    var panel = document.getElementById('wkpanel'), w = c.weeks[i];
+    var stations = document.querySelectorAll('.st');
+    Array.prototype.forEach.call(stations, function(s){ s.classList.toggle('sel', +s.getAttribute('data-i') === i); });
+    anim(stations[i], [{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}], {duration:380});
+    sizeRail();
+    var run = document.getElementById('runner');
+    if(run) placeRunner(run, i, true);
+
+    panel.innerHTML = panelHTML(w);
+    if(narrow){ var st = document.querySelector('.st.sel'); if(st) st.insertAdjacentElement('afterend', panel); }
+    anim(panel, [{opacity:.25, transform:'translateY(12px) scale(.995)'}, {opacity:1, transform:'none'}],
+         {duration:300, easing:'cubic-bezier(.22,1,.36,1)'});
+    stagger(panel.querySelectorAll('.f'), {y:16, delay:42, dur:340});
+    if(narrow && panel.scrollIntoView) panel.scrollIntoView({block:'nearest', behavior: reduce ? 'auto' : 'smooth'});
+  }
+
+  window.addEventListener('resize', function(){
+    sizeRail();
+    var run = document.getElementById('runner');
+    if(run && location.hash.indexOf('#/c/') === 0){
+      var key = location.hash.split('/c/')[1].split('/')[0];
+      if(sel[key] != null) placeRunner(run, sel[key], false);
+    }
+  });
+
+  /* ---------- router ---------- */
+  function route(){
+    var m = /^#\/c\/([a-z]+)$/.exec(location.hash || '');
+    paint(function(){ if(m) renderCourse(m[1]); else renderHome(); });
+  }
+  var rt;
+  window.addEventListener('resize', function(){
+    clearTimeout(rt);
+    rt = setTimeout(function(){
+      var n = window.matchMedia('(max-width:720px)').matches;
+      var m = /^#\/c\/([a-z]+)$/.exec(location.hash || '');
+      if(n !== narrow && m) renderCourse(m[1]);
+    }, 240);
+  });
+  window.addEventListener('hashchange', route);
+  route();
+
+  /* ---------- ai ---------- */
+  var ai = document.getElementById('aiBtn'), modal = document.getElementById('aiModal'), mx = document.getElementById('aiClose');
+  ai.onclick = function(){ modal.hidden = false; };
+  mx.onclick = function(){ modal.hidden = true; };
+  modal.onclick = function(e){ if(e.target === modal) modal.hidden = true; };
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') modal.hidden = true; });
+})();
+
+</script>
+</body>
+</html>
